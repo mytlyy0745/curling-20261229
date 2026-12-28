@@ -1,0 +1,15 @@
+/* Hammer & House page shell: the rink fills the window, letterboxed. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; background: #07182e; }
+body {
+  display: grid; place-items: center; min-height: 100vh; overflow: hidden;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dceeff;
+}
+#rink { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#game {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 10px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#fallback { display: none; text-align: center; padding: 2rem; }
+.no-canvas #fallback { display: block; }
