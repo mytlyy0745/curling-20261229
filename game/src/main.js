@@ -71,6 +71,7 @@ function throwStone(team, angle, speed, turn) {
   G.stones.push(stone);
   G.stonesThrown[team] += 1;
   G.phase = 'slide';
+  G.aim.power = (speed - MIN_THROW_SPEED) / (MAX_THROW_SPEED - MIN_THROW_SPEED);
   G.preview = null;
   G.sweeping = false;
   G.sweepHeat = 0;
@@ -94,7 +95,7 @@ function beginPlayerCharge() {
 function releasePlayerThrow() {
   if (G.phase !== 'charge') return;
   throwStone(MATCH.playerTeam, G.aim.angle, powerToSpeed(G.aim.power), G.aim.turn);
-  G.aim.power = 0;
+  // Keep the weight meter filled during the slide so the shot can be read.
 }
 
 function planAiShot() {

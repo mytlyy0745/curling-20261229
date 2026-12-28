@@ -53,6 +53,7 @@ export function setupCoverScene(G) {
   G.stones.push(travelling);
   G.brushTrail = brushStreak(5.5, -1.9, 15.05, -0.92, 0.4);
   G.phase = 'slide';
+  G.aim.power = 0.38;
   G.sweeping = true; G.sweepHeat = 0.85;
   G.message = 'Red draw curling behind the guard';
   G.subMessage = 'Sweepers on it — Gold holds the hammer';
@@ -95,6 +96,7 @@ export function setupSweepScene(G) {
   G.stones.push(travelling);
   G.brushTrail = brushStreak(5.2, 1.7, 12.45, 1.0, -0.3);
   G.phase = 'slide';
+  G.aim.power = 0.67;
   G.sweeping = true; G.sweepHeat = 1;
   G.message = 'Gold take-out — sweepers on the line';
   G.subMessage = 'Sweeping straightens the curl and carries the stone';

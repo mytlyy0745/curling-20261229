@@ -466,7 +466,7 @@ function drawControlDeck(ctx, G) {
   for (const w of WEIGHTS) {
     if (Math.abs(w.speed - speed) < Math.abs(nearest.speed - speed)) nearest = w;
   }
-  if (['aim', 'charge', 'aiThink'].includes(G.phase)) {
+  if (['aim', 'charge', 'aiThink', 'slide'].includes(G.phase)) {
     label(ctx, nearest.name.toUpperCase(), meterX + meterW, 592, 19,
       TEAMS[G.turnTeam].light, 'right', 900);
   }
