@@ -39,8 +39,8 @@ export const STAGE = { width: 1280, height: 720 };
 
 // World -> stage mapping for the sheet. Isotropic: one scale for both axes.
 export const VIEW = (() => {
-  const scale = 43.5;                       // px per metre
-  const originX = 92;                       // stage x of world x = 0
+  const scale = 47.5;                       // px per metre
+  const originX = 46;                       // stage x of world x = 0
   const centreY = 356;                      // stage y of world y = 0
   return { scale, originX, centreY };
 })();

@@ -90,6 +90,9 @@ export function closeEnd(G) {
   G.endScores.push(row);
   G.countingIds = result.counting;
   G.lastEnd = result;
+  // Tied after the last end? Curling plays an extra end, hammer unchanged
+  // in spirit: whoever was scored upon keeps last stone.
+  if (G.end >= G.totalEnds && G.score[0] === G.score[1]) G.totalEnds += 1;
   G.phase = G.end >= G.totalEnds ? 'matchOver' : 'endBreak';
   return result;
 }

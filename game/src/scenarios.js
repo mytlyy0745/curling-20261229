@@ -48,10 +48,10 @@ export function setupCoverScene(G) {
   G.endScores = [[2, 0], [0, 1], [1, 0], [1, 2]];
   G.stonesThrown = [6, 5];
   houseBattle(G);
-  const travelling = placedStone(0, 15.9, -0.55, 1);
+  const travelling = placedStone(0, 15.2, -0.85, 1);
   travelling.moving = true; travelling.vx = 3.1; travelling.vy = 0.35;
   G.stones.push(travelling);
-  G.brushTrail = brushStreak(9.5, -1.55, 15.75, -0.62, 0.35);
+  G.brushTrail = brushStreak(5.5, -1.9, 15.05, -0.92, 0.4);
   G.phase = 'slide';
   G.sweeping = true; G.sweepHeat = 0.85;
   G.message = 'Red draw curling behind the guard';
@@ -67,9 +67,16 @@ export function setupAimScene(G) {
   G.score = [2, 2];
   G.endScores = [[1, 0], [1, 2]];
   G.stonesThrown = [4, 5];
-  houseBattle(G);
+  const tee = SHEET.teeX;
+  G.stones = [
+    placedStone(1, tee - 0.55, 0.78),   // gold shot stone to beat
+    placedStone(0, tee + 0.95, -0.85),  // red second
+    placedStone(1, tee + 1.45, 0.55),
+    placedStone(0, tee - 3.4, 1.25),    // corner guards, lane open
+    placedStone(1, tee - 4.6, -1.30),
+  ];
   G.phase = 'aim';
-  G.aim = { angle: -0.045, turn: 1, power: 0.38, speed: 6.42 };
+  G.aim = { angle: -0.05, turn: 1, power: 0.38, speed: 6.42 };
   G.message = 'Your stone — draw to the button';
   G.subMessage = 'Mouse aims · Q/E turn · hold SPACE for weight';
   G.countingIds = scoreEnd(G.stones).counting;
@@ -89,7 +96,7 @@ export function setupSweepScene(G) {
   G.brushTrail = brushStreak(5.2, 1.7, 12.45, 1.0, -0.3);
   G.phase = 'slide';
   G.sweeping = true; G.sweepHeat = 1;
-  G.message = 'Gold take-out weight — sweepers holding the line';
+  G.message = 'Gold take-out — sweepers on the line';
   G.subMessage = 'Sweeping straightens the curl and carries the stone';
   G.countingIds = scoreEnd(G.stones).counting;
   G.frozen = true;
